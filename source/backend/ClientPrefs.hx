@@ -8,6 +8,8 @@ import states.TitleState;
 
 // Add a variable here and it will get automatically saved
 @:structInit class SaveVariables {
+	public var pauseEnhanced:Bool = true; // these are psych engine plus vars
+
 	public var downScroll:Bool = false;
 	public var middleScroll:Bool = false;
 	public var opponentStrums:Bool = true;
@@ -63,6 +65,7 @@ import states.TitleState;
 		'healthloss' => 1.0,
 		'instakill' => false,
 		'practice' => false,
+		'showcase' => false,
 		'botplay' => false,
 		'opponentplay' => false
 	];

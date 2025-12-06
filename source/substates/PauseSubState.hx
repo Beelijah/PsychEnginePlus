@@ -1,13 +1,18 @@
 package substates;
 
+import backend.Paths;
 import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
+
+import sys.io.File;
 
 import flixel.util.FlxStringUtil;
 
 import states.StoryMenuState;
 import states.FreeplayState;
+import states.PlayState;
+import states.LoadingState;
 import options.OptionsState;
 
 class PauseSubState extends MusicBeatSubstate
@@ -18,6 +23,10 @@ class PauseSubState extends MusicBeatSubstate
 	var menuItemsOG:Array<String> = ['Resume', 'Restart Song', 'Change Difficulty', 'Options', 'Exit to menu'];
 	var difficultyChoices = [];
 	var curSelected:Int = 0;
+
+	var bottomString:String; // im so smart and cool and humble and funny
+	var bottomText:FlxText;
+	var bottomBG:FlxSprite;
 
 	var pauseMusic:FlxSound;
 	var practiceText:FlxText;
@@ -48,6 +57,8 @@ class PauseSubState extends MusicBeatSubstate
 		} else if(PlayState.instance.practiceMode && !PlayState.instance.startingSong)
 			menuItemsOG.insert(3, 'Skip Time');
 		menuItems = menuItemsOG;
+
+ 		if(ClientPrefs.data.pauseEnhanced && !PlayState.chartingMode && !PlayState.instance.startingSong) menuItemsOG.insert(2, 'Skip Time');
 
 		for (i in 0...Difficulty.list.length) {
 			var diff:String = Difficulty.getString(i);
@@ -86,7 +97,7 @@ class PauseSubState extends MusicBeatSubstate
 		levelDifficulty.updateHitbox();
 		add(levelDifficulty);
 
-		var blueballedTxt:FlxText = new FlxText(20, 15 + 64, 0, Language.getPhrase("blueballed", "Blueballed: {1}", [PlayState.deathCounter]), 32);
+		var blueballedTxt:FlxText = new FlxText(20, 15 + 64, 0, Language.getPhrase("blueballed", "Deaths: {1}", [PlayState.deathCounter]), 32);
 		blueballedTxt.scrollFactor.set();
 		blueballedTxt.setFormat(Paths.font('vcr.ttf'), 32);
 		blueballedTxt.updateHitbox();
@@ -138,6 +149,19 @@ class PauseSubState extends MusicBeatSubstate
 		missingText.visible = false;
 		add(missingText);
 
+		bottomBG = new FlxSprite(0, 0).makeGraphic(FlxG.width, 75, 0xFF000000);
+		bottomBG.alpha = 0.6;
+		add(bottomBG);
+
+		var leText:String = "Note: This will break some mods!";
+		bottomString = leText;
+		var size:Int = 1;
+
+		bottomText = new FlxText(bottomBG.x, bottomBG.y + 20, FlxG.width, leText, 28);
+		bottomText.setFormat(Paths.font("vcr.ttf"), 24, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		bottomText.scrollFactor.set();
+		add(bottomText);
+
 		regenMenu();
 		cameras = [FlxG.cameras.list[FlxG.cameras.list.length - 1]];
 
@@ -162,6 +186,9 @@ class PauseSubState extends MusicBeatSubstate
 			pauseMusic.volume += 0.01 * elapsed;
 
 		super.update(elapsed);
+
+		bottomBG.visible = false;
+		bottomText.visible = false;
 
 		if(controls.BACK)
 		{
@@ -191,6 +218,9 @@ class PauseSubState extends MusicBeatSubstate
 		switch (daSelected)
 		{
 			case 'Skip Time':
+				bottomBG.visible = true;
+				bottomText.visible = true;
+
 				if (controls.UI_LEFT_P)
 				{
 					FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
@@ -315,22 +345,8 @@ class PauseSubState extends MusicBeatSubstate
 						FlxG.sound.music.time = pauseMusic.time;
 					}
 					OptionsState.onPlayState = true;
-				case "Exit to menu":
-					#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
-					PlayState.deathCounter = 0;
-					PlayState.seenCutscene = false;
-
-					PlayState.instance.canResync = false;
-					Mods.loadTopMod();
-					if(PlayState.isStoryMode)
-						MusicBeatState.switchState(new StoryMenuState());
-					else 
-						MusicBeatState.switchState(new FreeplayState());
-
-					FlxG.sound.playMusic(Paths.music('freakyMenu'));
-					PlayState.changedDifficulty = false;
-					PlayState.chartingMode = false;
-					FlxG.camera.followLerp = 0;
+				case "Exit to menu": // i hate haxe so much, this worked so well until it didn't
+					FlxG.switchState(new FreeplayState());
 			}
 		}
 	}

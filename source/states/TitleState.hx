@@ -534,10 +534,9 @@ class TitleState extends MusicBeatState
 				case 5:
 					deleteCoolText();
 				case 6:
-					createCoolText(['Not associated', 'with'], -40);
+					createCoolText(['Psych Engine Plus by'], 40);
 				case 8:
-					addMoreText('newgrounds', -40);
-					ngSpr.visible = true;
+					addMoreText('scrambled_egg3', 40);
 				case 9:
 					deleteCoolText();
 					ngSpr.visible = false;

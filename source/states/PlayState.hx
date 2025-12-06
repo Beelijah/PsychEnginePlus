@@ -303,7 +303,11 @@ class PlayState extends MusicBeatState
 		healthLoss = ClientPrefs.getGameplaySetting('healthloss');
 		instakillOnMiss = ClientPrefs.getGameplaySetting('instakill');
 		practiceMode = ClientPrefs.getGameplaySetting('practice');
+
 		cpuControlled = ClientPrefs.getGameplaySetting('botplay');
+		if(!cpuControlled)
+			cpuControlled = ClientPrefs.getGameplaySetting('showcase');
+
 		guitarHeroSustains = ClientPrefs.data.guitarHeroSustains;
 
 		// var gameCam:FlxCamera = FlxG.camera;
@@ -559,7 +563,9 @@ class PlayState extends MusicBeatState
 		botplayTxt.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		botplayTxt.scrollFactor.set();
 		botplayTxt.borderSize = 1.25;
-		botplayTxt.visible = cpuControlled;
+
+		botplayTxt.visible = ClientPrefs.getGameplaySetting('botplay') && !ClientPrefs.getGameplaySetting('showcase');
+
 		uiGroup.add(botplayTxt);
 		if(ClientPrefs.data.downScroll)
 			botplayTxt.y = healthBar.y + 70;
@@ -1139,6 +1145,9 @@ class PlayState extends MusicBeatState
 
 		updateScoreText();
 		if (!miss && !cpuControlled && scoreBop)
+			doScoreBop();
+
+		if (ClientPrefs.getGameplaySetting('showcase'))
 			doScoreBop();
 
 		callOnScripts('onUpdateScore', [miss]);
@@ -2485,8 +2494,8 @@ class PlayState extends MusicBeatState
 					MusicBeatState.switchState(new StoryMenuState());
 
 					// if ()
-					if(!ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay')) {
-						StoryMenuState.weekCompleted.set(WeekData.weeksList[storyWeek], true);
+						if(!ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay') && !ClientPrefs.getGameplaySetting('showcase')) {
+							StoryMenuState.weekCompleted.set(WeekData.weeksList[storyWeek], true);
 						Highscore.saveWeekScore(WeekData.getWeekFileName(), campaignScore, storyDifficulty);
 
 						FlxG.save.data.weekCompleted = StoryMenuState.weekCompleted;
@@ -2598,8 +2607,8 @@ class PlayState extends MusicBeatState
 		if(daRating.noteSplash && !note.noteSplashData.disabled)
 			spawnNoteSplashOnNote(note);
 
-		if(!cpuControlled) {
-			songScore += score;
+			if(!cpuControlled && !ClientPrefs.getGameplaySetting('showcase')) {
+				songScore += score;
 			if(!note.ratingDisabled)
 			{
 				songHits++;
