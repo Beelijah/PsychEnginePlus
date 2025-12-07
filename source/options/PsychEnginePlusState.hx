@@ -7,11 +7,23 @@ class PsychEnginePlusState extends BaseOptionsMenu
 		title = Language.getPhrase('gameplay_menu', 'Psych Engine Plus Settings');
 		rpcTitle = 'Gameplay Settings Menu'; //for Discord Rich Presence
 
-		//I'd suggest using "Downscroll" as an example for making your own option since it is the simplest here
-		var option:Option = new Option('Pause Menu Plus', //Name
-			'If checked, the pause menu will be modified.', //Description
-			'pauseEnhanced', //Save data variable name
-			BOOL); //Variable type
+		//var option:Option = new Option(
+		//	'NAMESTRING',                              //Name
+		//	'DESCRIPTIONSTRING',                       //Description
+		//	'SAVEVAR',                                 //Save data variable name
+		//	 BOOL);                                    //Variable type
+		//addOption(option);
+
+		var option:Option = new Option('Results Screen',
+			'If unchecked, the results screen will be disabled.\nDisable this if it breaks mods.',
+			'resultsScreen',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Pause Menu Plus',
+			'If checked, the pause menu will be modified.',
+			'pauseEnhanced',
+			BOOL);
 		addOption(option);
 
 		// var option:Option = new Option('Hitsound Volume',

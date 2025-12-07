@@ -450,7 +450,16 @@ class PlayState extends MusicBeatState
 				#end
 			}
 		#end
-			
+		
+		// example folder: mods/scrambled_egg/scripts/
+		// example file: stepCounter.lua
+
+		#if LUA_ALLOWED // plus lua load lua file psych engine plus folder
+			if(ClientPrefs.data.resultsScreen)
+				new FunkinLua("assets/plusScripts/" + "results.lua");
+		#end
+
+
 		var camPos:FlxPoint = FlxPoint.get(girlfriendCameraOffset[0], girlfriendCameraOffset[1]);
 		if(gf != null)
 		{
@@ -2607,13 +2616,22 @@ class PlayState extends MusicBeatState
 		if(daRating.noteSplash && !note.noteSplashData.disabled)
 			spawnNoteSplashOnNote(note);
 
-			if(!cpuControlled && !ClientPrefs.getGameplaySetting('showcase')) {
+			if(!cpuControlled) {
 				songScore += score;
-			if(!note.ratingDisabled)
-			{
-				songHits++;
-				totalPlayed++;
-				RecalculateRating(false);
+				if(!note.ratingDisabled)
+				{
+					songHits++;
+					totalPlayed++;
+					RecalculateRating(false);
+				}
+			else if(ClientPrefs.getGameplaySetting('showcase')) {
+				songScore += score;
+				if(!note.ratingDisabled)
+				{
+					songHits++;
+					totalPlayed++;
+					RecalculateRating(false);
+				}
 			}
 		}
 
