@@ -9,7 +9,10 @@ import states.TitleState;
 // Add a variable here and it will get automatically saved
 @:structInit class SaveVariables {
 	public var pauseEnhanced:Bool = true; // these are psych engine plus vars
-	public var resultsScreen:Bool = true;
+	public var betterStats:Bool = true;
+	public var betterStatsScore:Bool = false;
+	public var betterStatsNotes:Bool = true;
+	public var betterStatsSize:Int = 32;
 
 	public var downScroll:Bool = false;
 	public var middleScroll:Bool = false;

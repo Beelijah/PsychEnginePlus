@@ -455,8 +455,11 @@ class PlayState extends MusicBeatState
 		// example file: stepCounter.lua
 
 		#if LUA_ALLOWED // plus lua load lua file psych engine plus folder
-			if(ClientPrefs.data.resultsScreen)
-				new FunkinLua("assets/plusScripts/" + "results.lua");
+			//if(ClientPrefs.data.resultsScreen)
+			//	new FunkinLua("assets/plusScripts/" + "results.lua");
+
+			if(ClientPrefs.data.betterStats)
+				new FunkinLua("assets/plusScripts/" + "betterStats.lua");
 		#end
 
 

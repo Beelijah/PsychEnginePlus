@@ -103,6 +103,9 @@ class FunkinLua {
 		set('curStage', PlayState.SONG.stage);
 
 		set('isPsychEnginePlus', true);
+		set('isBetterStatsScore', ClientPrefs.data.betterStatsScore);
+		set('isBetterStatsNotes', ClientPrefs.data.betterStatsNotes);
+		set('betterStatsSize', ClientPrefs.data.betterStatsSize);
 
 		set('isStoryMode', PlayState.isStoryMode);
 		set('difficulty', PlayState.storyDifficulty);

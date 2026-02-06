@@ -14,10 +14,31 @@ class PsychEnginePlusState extends BaseOptionsMenu
 		//	 BOOL);                                    //Variable type
 		//addOption(option);
 
-		var option:Option = new Option('Results Screen',
-			'If unchecked, the results screen will be disabled.\nDisable this if it breaks mods.',
-			'resultsScreen',
+		var option:Option = new Option('Better Stats',
+			'If checked, Better Stats will be enabled.\nDisable this if it breaks mods.',
+			'betterStats',
 			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Better Stats Score',
+			'If checked, Better Stats will have score.\nThis option only affects the game if Better Stats is enabled.',
+			'betterStatsScore',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Better Stats Note Ratings',
+			'If checked, Better Stats will show you each note pressed.\nThis option only affects the game if Better Stats is enabled.',
+			'betterStatsNotes',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Better Stats Note Size',
+			'Changes the note rating size in Better Stats.\nThis option only affects the game if Better Stats & Note Ratings is enabled.',
+			'betterStatsSize',
+			INT);
+			option.scrollSpeed = 16;
+			option.minValue = 16;
+			option.maxValue = 48;
 		addOption(option);
 
 		var option:Option = new Option('Pause Menu Plus',

@@ -1,1 +1,0 @@
-modname/scripts/filename.lua: tralalelo tralala

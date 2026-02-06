@@ -1,2 +1,0 @@
-Value 1: duration of transition
-Value 2: does nothing
